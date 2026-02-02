@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleepmsystem - Sistema Inteligente de Ingresos | Lanzamiento Exclusivo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Botón de Idioma - POSICIÓN FIJA */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .lang-btn {
+            background: rgba(37, 55, 84, 0.9);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .lang-btn:hover {
+            background: rgba(0, 180, 216, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 180, 216, 0.4);
+        }
+        
+        /* Header y Logo */
+        header {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b3a4b 100%);
+            color: white;
+            padding: 40px 0 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 0;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 6px 15px rgba(0, 180, 216, 0.4);
+        }
+        
+        .logo-text {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #fff, #90e0ef);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo-subtitle {
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-top: 5px;
+            opacity: 0.9;
+            color: #90e0ef;
+        }
+        
+        .tagline {
+            text-align: center;
+            font-size: 22px;
+            margin-top: 15px;
+            font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+            color: #caf0f8;
+        }
+        
+        /* Contador de oferta - CORREGIDO */
+        .countdown-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3);
+        }
+        
+        .countdown-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .countdown-item {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 15px 20px;
+            border-radius: 10px;
+            min-width: 100px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .countdown-value {
+            font-size: 36px;
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 14px;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+        
+        .offer-text {
+            font-size: 18px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+        
+        /* Sección de video - ACTUALIZADA */
+        .video-section {
+            padding: 60px 0;
+            background-color: white;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #1b3a4b;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: #00b4d8;
+            margin-bottom: 40px;
+            font-weight: 600;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto 40px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* NUEVAS SECCIONES PARA EL CONTENIDO MEJORADO */
+        .content-section {
+            padding: 60px 0;
+        }
+        
+        .alternate-bg {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .content-block {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+        
+        .content-title {
+            font-size: 32px;
+            color: #1b3a4b;
+            margin-bottom: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .content-title i {
+            color: #00b4d8;
+        }
+        
+        .content-subtitle {
+            font-size: 20px;
+            color: #ee5a24;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 5px solid #00b4d8;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .problem-list, .solution-list, .benefit-list {
+            list-style-type: none;
+            margin: 20px 0;
+        }
+        
+        .problem-list li, .solution-list li, .benefit-list li {
+            padding: 12px 0;
+            font-size: 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .problem-list li i {
+            color: #ff6b6b;
+        }
+        
+        .solution-list li i {
+            color: #25D366;
+        }
+        
+        .benefit-list li i {
+            color: #00b4d8;
+        }
+        
+        .income-calc {
+            background: linear-gradient(135deg, #1b3a4b 0%, #0d1b2a 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .income-title {
+            font-size: 28px;
+            color: white;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .income-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .income-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .income-amount {
+            font-size: 32px;
+            color: #00b4d8;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        
+        .income-desc {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .bonus-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            border-top: 5px solid #ee5a24;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .bonus-icon {
+            background: linear-gradient(135deg, #ee5a24 0%, #ff6b6b 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 15px;
+        }
+        
+        .bonus-title {
+            font-size: 20px;
+            color: #1b3a4b;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .bonus-value {
+            font-size: 18px;
+            color: #ee5a24;
+            font-weight: 800;
+        }
+        
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 25px;
+        }
+        
+        .requirement-column {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+        }
+        
+        .req-title {
+            font-size: 22px;
+            color: #1b3a4b;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .req-list {
+            list-style-type: none;
+        }
+        
+        .req-list li {
+            padding: 12px 0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .req-list li i {
+            width: 24px;
+            text-align: center;
+        }
+        
+        .no-need i {
+            color: #ff6b6b;
+        }
+        
+        .need i {
+            color: #25D366;
+        }
+        
+        /* BOTÓN DE WHATSAPP ESTILIZADO */
+        .whatsapp-btn-section {
+            display: inline-block;
+            margin: 15px auto;
+            text-align: center;
+        }
+        
+        .whatsapp-btn-small {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #25D366 0%, #1da851 100%);
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 15px 30px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+            border: none;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        
+        .whatsapp-btn-small:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        /* Popup Modal al final del video */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1b3a4b 0%, #0d1b2a 100%);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.5s ease;
+            position: relative;
+            border: 1px solid rgba(0, 180, 216, 0.3);
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #90e0ef;
+            font-size: 24px;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .modal-icon {
+            font-size: 60px;
+            color: #00b4d8;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 32px;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .modal-text {
+            font-size: 18px;
+            color: #caf0f8;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .modal-highlight {
+            background: rgba(0, 180, 216, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #00b4d8;
+        }
+        
+        .modal-highlight p {
+            margin: 0;
+            color: #90e0ef;
+            font-style: italic;
+        }
+        
+        .modal-btn {
+            background: linear-gradient(135deg, #25D366 0%, #1da851 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+            margin: 20px auto 0;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.6);
+        }
+        
+        /* Sección de CTA */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1b3a4b 0%, #0d1b2a 100%);
+            text-align: center;
+            color: white;
+        }
+        
+        .cta-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 60px 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-title {
+            font-size: 38px;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        
+        .cta-highlight {
+            color: #00b4d8;
+        }
+        
+        .cta-text {
+            font-size: 20px;
+            color: #caf0f8;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #25D366 0%, #1da851 100%);
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 700;
+            padding: 22px 50px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.6);
+        }
+        
+        .whatsapp-btn i {
+            font-size: 32px;
+        }
+        
+        .cta-note {
+            margin-top: 25px;
+            font-size: 16px;
+            color: #90e0ef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0d1b2a;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .disclaimer {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .disclaimer h3 {
+            color: #00b4d8;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .legal-text {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .copyright {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .social-disclaimer {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px auto 30px;
+            max-width: 700px;
+            font-size: 15px;
+            color: #ffcc00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .language-switcher {
+                top: 15px;
+                right: 15px;
+            }
+            
+            .lang-btn {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+            
+            .logo-text {
+                font-size: 30px;
+            }
+            
+            .tagline {
+                font-size: 18px;
+                padding: 0 15px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .section-subtitle {
+                font-size: 18px;
+            }
+            
+            .countdown-container {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 12px 15px;
+            }
+            
+            .countdown-value {
+                font-size: 28px;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+                width: 95%;
+            }
+            
+            .modal-title {
+                font-size: 24px;
+            }
+            
+            .modal-text {
+                font-size: 16px;
+            }
+            
+            .modal-btn {
+                padding: 15px 30px;
+                font-size: 18px;
+            }
+            
+            .cta-title {
+                font-size: 30px;
+            }
+            
+            .cta-text {
+                font-size: 18px;
+            }
+            
+            .whatsapp-btn {
+                font-size: 20px;
+                padding: 18px 35px;
+            }
+            
+            .whatsapp-btn-small {
+                font-size: 16px;
+                padding: 12px 25px;
+            }
+            
+            .content-block {
+                padding: 25px 20px;
+            }
+            
+            .content-title {
+                font-size: 26px;
+            }
+            
+            .income-grid, .bonus-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .requirements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botón de Idioma - POSICIÓN FIJA -->
+    <div class="language-switcher">
+        <a href="https://sleepmsysteme.vercel.app" class="lang-btn">
+            <i class="fas fa-language"></i> English
+        </a>
+    </div>
+    
+    <!-- Header con Logo -->
+    <header>
+        <div class="header-pattern"></div>
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div>
+                        <h1 class="logo-text">SLEEPSYSTEM</h1>
+                        <div class="logo-subtitle">SISTEMA INTELIGENTE DE INGRESOS</div>
+                    </div>
+                </div>
+            </div>
+            <p class="tagline">🚀 GRAN LANZAMIENTO – Construye ingresos reales con tecnología, productos premium y un sistema probado</p>
+            
+            <!-- BOTÓN 1 - Header -->
+            <div style="text-align: center; margin-top: 25px;">
+                <button class="whatsapp-btn-small" id="header-whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> QUIERO MI CUPO POR WHATSAPP
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Contador de Oferta - FUNCIONANDO -->
+    <section class="countdown-section">
+        <div class="container">
+            <h2 class="countdown-title">OPORTUNIDAD EXCLUSIVA - ⏳ INICIAMOS EN PRÓXIMOS 15 DÍAS</h2>
+            <p class="offer-text">🎯 Cupos limitados | 🤝 Acompañamiento real</p>
+            
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">15</span>
+                    <span class="countdown-label">DÍAS</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">00</span>
+                    <span class="countdown-label">HORAS</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">00</span>
+                    <span class="countdown-label">MINUTOS</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">00</span>
+                    <span class="countdown-label">SEGUNDOS</span>
+                </div>
+            </div>
+            
+            <p class="offer-text" style="margin-top: 20px;">👉 Posiciónate hoy. Crece mañana. ¡Solo para los primeros 50 registrados!</p>
+            
+            <!-- BOTÓN 2 - Contador -->
+            <div style="text-align: center; margin-top: 25px;">
+                <button class="whatsapp-btn-small" id="countdown-whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> ASEGURAR MI CUPO AHORA
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Video -->
+    <section class="video-section">
+        <div class="container">
+            <h2 class="section-title">Descubre el Sistema que Cambiará tu Vida</h2>
+            <p class="section-subtitle">Aprende cómo construir ingresos reales con tecnología y productos premium</p>
+            
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <iframe 
+                        id="video-player"
+                        src="https://www.youtube.com/embed/zRsfxWanxaQ?enablejsapi=1&rel=0&modestbranding=1&controls=1&showinfo=0" 
+                        title="Sleepmsystem - Sistema Inteligente de Ingresos" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <p style="text-align: center; max-width: 800px; margin: 30px auto 0; font-size: 18px; color: #555;">
+                Después de ver el video entenderás por qué este sistema es diferente a todo lo que has visto antes.
+            </p>
+            
+            <!-- BOTÓN 3 - Después del video -->
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="whatsapp-btn-small" id="video-whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> QUIERO MI CUPO POR WHATSAPP
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Popup Modal que aparece al terminar el video -->
+    <div class="modal-overlay" id="video-end-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-icon">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <h3 class="modal-title">¡Tu Oportunidad Comienza Ahora!</h3>
+            <p class="modal-text">
+                Has visto lo que nuestro sistema puede hacer por ti. Ahora es el momento de tomar acción y cambiar tu realidad financiera.
+            </p>
+            
+            <div class="modal-highlight">
+                <p>"La oportunidad pasa… o la tomas. Tu decides: Seguir igual o cambiar tu historia."</p>
+            </div>
+            
+            <p class="modal-text">
+                Nosotros ponemos el sistema, los productos y el apoyo. Tú pones la acción.
+            </p>
+            
+            <!-- BOTÓN 4 - Modal video -->
+            <button class="modal-btn" id="modal-whatsapp-btn">
+                <i class="fab fa-whatsapp"></i> QUIERO MI CUPO POR WHATSAPP
+            </button>
+            
+            <p style="color: #90e0ef; margin-top: 20px; font-size: 14px;">
+                <i class="fas fa-clock"></i> Respuesta inmediata por WhatsApp
+            </p>
+        </div>
+    </div>
+    
+    <!-- Sección: ¿Por qué esta oportunidad es diferente? -->
+    <section class="content-section">
+        <div class="container">
+            <div class="content-block">
+                <h2 class="content-title"><i class="fas fa-gem"></i> 💎 ¿POR QUÉ ESTA OPORTUNIDAD ES DIFERENTE?</h2>
+                <p class="content-subtitle">La mayoría intenta emprender sin:</p>
+                
+                <ul class="problem-list">
+                    <li><i class="fas fa-times-circle"></i> ❌ Sistema probado</li>
+                    <li><i class="fas fa-times-circle"></i> ❌ Mentoría personalizada</li>
+                    <li><i class="fas fa-times-circle"></i> ❌ Automatización inteligente</li>
+                    <li><i class="fas fa-times-circle"></i> ❌ Prospectos calificados</li>
+                    <li><i class="fas fa-times-circle"></i> ❌ Dirección estratégica</li>
+                </ul>
+                
+                <div class="highlight-box">
+                    <p style="font-size: 22px; font-weight: 700; color: #1b3a4b; text-align: center;">
+                        Y por eso fracasan. <span style="color: #ee5a24;">Nosotros te damos TODO desde el día uno.</span>
+                    </p>
+                </div>
+                
+                <!-- BOTÓN 5 - Sección diferencia -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="whatsapp-btn-small" id="diferencia-whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> QUIERO EL SISTEMA COMPLETO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección: ¿Qué problemas resolvemos? -->
+    <section class="content-section alternate-bg">
+        <div class="container">
+            <div class="content-block">
+                <h2 class="content-title"><i class="fas fa-check-circle"></i> ✅ ¿QUÉ PROBLEMAS RESOLVEMOS?</h2>
+                <p class="content-subtitle">Con nuestro sistema eliminas:</p>
+                
+                <div class="requirements-grid">
+                    <div class="requirement-column">
+                        <ul class="problem-list">
+                            <li><i class="fas fa-frown"></i> 😓 Falta de ingresos estables</li>
+                            <li><i class="fas fa-clock"></i> ⏱️ Falta de tiempo</li>
+                            <li><i class="fas fa-chart-line"></i> 📉 Falta de prospectos</li>
+                        </ul>
+                    </div>
+                    <div class="requirement-column">
+                        <ul class="problem-list">
+                            <li><i class="fas fa-tired"></i> 😰 Miedo a vender</li>
+                            <li><i class="fas fa-brain"></i> 🤯 Desorganización</li>
+                            <li><i class="fas fa-user-friends"></i> 😔 Soledad emprendedora</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <p style="font-size: 24px; font-weight: 700; color: #1b3a4b;">
+                        👉 Pasas de <span style="color: #ff6b6b;">sobrevivir</span> → a <span style="color: #25D366;">construir</span>.
+                    </p>
+                </div>
+                
+                <!-- BOTÓN 6 - Sección problemas -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="whatsapp-btn-small" id="problemas-whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> SOLUCIONAR MIS PROBLEMAS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección: La Solución -->
+    <section class="content-section">
+        <div class="container">
+            <div class="content-block">
+                <h2 class="content-title"><i class="fas fa-tools"></i> 🔧 LA SOLUCIÓN: SISTEMA INTELIGENTE + PRODUCTOS PREMIUM</h2>
+                <p class="content-subtitle">Unimos en un solo lugar todo lo que necesitas para triunfar:</p>
+                
+                <div class="bonus-grid">
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-robot"></i></div>
+                        <h3 class="bonus-title">Automatización con IA</h3>
+                        <p>WhatsApp, Zooms y embudos automatizados</p>
+                    </div>
+                    
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-funnel-dollar"></i></div>
+                        <h3 class="bonus-title">Embudos que Convierten</h3>
+                        <p>Sistemas probados de conversión</p>
+                    </div>
+                    
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-gem"></i></div>
+                        <h3 class="bonus-title">Productos de Alto Valor</h3>
+                        <p>Productos premium con alta demanda</p>
+                    </div>
+                    
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-user-tie"></i></div>
+                        <h3 class="bonus-title">Mentoría Real</h3>
+                        <p>Acompañamiento paso a paso</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <p style="font-size: 22px; font-weight: 700; color: #1b3a4b;">
+                        🚀 Todo diseñado para que <span style="color: #ee5a24;">tú ganes</span>.
+                    </p>
+                </div>
+                
+                <!-- BOTÓN 7 - Sección solución -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="whatsapp-btn-small" id="solucion-whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> QUIERO ESTA SOLUCIÓN
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección: ¿Cómo ganas? -->
+    <section class="content-section alternate-bg">
+        <div class="container">
+            <div class="content-block">
+                <h2 class="content-title"><i class="fas fa-money-bill-wave"></i> 💰 ¿CÓMO GANAS?</h2>
+                <p class="content-subtitle">Trabajamos con productos premium de alto valor:</p>
+                
+                <div class="income-calc">
+                    <h3 class="income-title">Estructura de Comisiones</h3>
+                    <div class="income-grid">
+                        <div class="income-card">
+                            <div class="income-amount">$280 - $600</div>
+                            <p class="income-desc">Producto 1: Comisión por tiempo de promoción</p>
+                        </div>
+                        
+                        <div class="income-card">
+                            <div class="income-amount">$800</div>
+                            <p class="income-desc">Producto 2: Comisión por venta</p>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <h4 style="color: #90e0ef; font-size: 24px; margin-bottom: 15px;">Con solo 10 ventas al mes:</h4>
+                        <div style="font-size: 32px; font-weight: 800; color: #00b4d8; margin-bottom: 10px;">
+                            $2,800 - $8,000
+                        </div>
+                        <p style="color: #caf0f8; font-size: 18px;">
+                            💵 Lo puedes hacer solo o con equipo<br>
+                            💵 Desde tu celular<br>
+                            💵 Con nuestro sistema automatizado
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- BOTÓN 8 - Sección ingresos -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="whatsapp-btn-small" id="ingresos-whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> QUIERO GENERAR ESTOS INGRESOS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección: Plan de 90 días -->
+    <section class="content-section">
+        <div class="container">
+            <div class="content-block">
+                <h2 class="content-title"><i class="fas fa-chart-line"></i> 📈 PLAN DE 90 DÍAS – RESULTADOS REALES</h2>
+                <p class="content-subtitle">Al seguir nuestro sistema probado:</p>
+                
+                <div style="text-align: center; margin: 30px 0;">
+                    <div style="font-size: 42px; font-weight: 800; color: #ee5a24; margin-bottom: 15px;">
+                        $20K – $30K mensuales*
+                    </div>
+                    <p style="font-size: 18px; color: #555;">
+                        Muchas personas ya lo han logrado con nuestro sistema
+                    </p>
+                </div>
+                
+                <div class="bonus-grid">
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-check-double"></i></div>
+                        <h3 class="bonus-title">Estrategia Probada</h3>
+                        <p>Sistema validado con resultados reales</p>
+                    </div>
+                    
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-hands-helping"></i></div>
+                        <h3 class="bonus-title">Acompañamiento</h3>
+                        <p>Soporte en cada paso del camino</p>
+                    </div>
+                    
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-users"></i></div>
+                        <h3 class="bonus-title">Comunidad Activa</h3>
+                        <p>Red de emprendedores exitosos</p>
+                    </div>
+                    
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-robot"></i></div>
+                        <h3 class="bonus-title">Automatización Total</h3>
+                        <p>Sistema que trabaja 24/7 por ti</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px; font-size: 16px; color: #666;">
+                    <p><em>*Resultados dependen de tu acción y compromiso. Ejemplos de distribuidores exitosos.</em></p>
+                </div>
+                
+                <!-- BOTÓN 9 - Sección plan 90 días -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="whatsapp-btn-small" id="plan90-whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> QUIERO EL PLAN DE 90 DÍAS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección: Bonos Exclusivos -->
+    <section class="content-section alternate-bg">
+        <div class="container">
+            <div class="content-block">
+                <h2 class="content-title"><i class="fas fa-gift"></i> 🎁 BONOS EXCLUSIVOS – MÁS DE $2,200 GRATIS</h2>
+                <p class="content-subtitle">Al unirte al lanzamiento recibes:</p>
+                
+                <div class="bonus-grid">
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-medal" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);"></i></div>
+                        <h3 class="bonus-title">Página Profesional</h3>
+                        <p>Convierte visitas en clientes automáticamente</p>
+                        <div class="bonus-value">Valor: $600</div>
+                    </div>
+                    
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-medal" style="background: linear-gradient(135deg, #C0C0C0 0%, #808080 100%);"></i></div>
+                        <h3 class="bonus-title">Tráfico Calificado</h3>
+                        <p>3,000 prospectos interesados listos</p>
+                        <div class="bonus-value">Valor: $300</div>
+                    </div>
+                    
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-medal" style="background: linear-gradient(135deg, #CD7F32 0%, #8B4513 100%);"></i></div>
+                        <h3 class="bonus-title">Automatización 24/7</h3>
+                        <p>Tu empleado digital trabajando sin parar</p>
+                        <div class="bonus-value">Valor: $800</div>
+                    </div>
+                    
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-trophy" style="background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);"></i></div>
+                        <h3 class="bonus-title">Comunidad + Cierres</h3>
+                        <p>Llamadas, Zoom, testimonios y apoyo</p>
+                        <div class="bonus-value">Valor: $500</div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 40px; padding: 25px; background: linear-gradient(135deg, #ee5a24 0%, #ff6b6b 100%); border-radius: 15px; color: white;">
+                    <h3 style="font-size: 28px; margin-bottom: 10px;">¡VALOR TOTAL: $2,200+ GRATIS!</h3>
+                    <p style="font-size: 20px;">👉 Solo durante el lanzamiento exclusivo</p>
+                </div>
+                
+                <!-- BOTÓN 10 - Sección bonos -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="whatsapp-btn-small" id="bonos-whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> QUIERO MIS BONOS GRATIS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección: Acompañamiento -->
+    <section class="content-section">
+        <div class="container">
+            <div class="content-block">
+                <h2 class="content-title"><i class="fas fa-hands-helping"></i> 🤝 ACOMPAÑAMIENTO DIGITAL + PRESENCIAL</h2>
+                <p class="content-subtitle">No estarás solo. Incluye soporte completo:</p>
+                
+                <div class="requirements-grid">
+                    <div class="requirement-column">
+                        <h3 class="req-title">Soporte Digital</h3>
+                        <ul class="req-list">
+                            <li class="need"><i class="fas fa-comment-alt"></i> 📲 Atención por WhatsApp</li>
+                            <li class="need"><i class="fas fa-robot"></i> 🤖 Automatización con IA</li>
+                            <li class="need"><i class="fas fa-user-tie"></i> 👨‍💼 Soporte 1 a 1 personalizado</li>
+                            <li class="need"><i class="fas fa-video"></i> 🎥 Sesiones en vivo semanales</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="requirement-column">
+                        <h3 class="req-title">Ventaja Presencial</h3>
+                        <ul class="req-list">
+                            <li class="need"><i class="fas fa-store"></i> 🏬 Tiendas en EE. UU. y Canadá</li>
+                            <li class="need"><i class="fas fa-hands"></i> ✅ Clientes pueden probar productos</li>
+                            <li class="need"><i class="fas fa-eye"></i> 👀 Conocer y experimentar en persona</li>
+                            <li class="need"><i class="fas fa-shield-alt"></i> 🔒 Más confianza = Más ventas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <p style="font-size: 22px; font-weight: 700; color: #1b3a4b;">
+                        Tus clientes pueden: <span style="color: #25D366;">Probar → Conocer → Experimentar</span> la tecnología en persona.
+                    </p>
+                </div>
+                
+                <!-- BOTÓN 11 - Sección acompañamiento -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="whatsapp-btn-small" id="acompanamiento-whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> QUIERO ESTE ACOMPAÑAMIENTO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección: Comienzo sin riesgo -->
+    <section class="content-section alternate-bg">
+        <div class="container">
+            <div class="content-block">
+                <h2 class="content-title"><i class="fas fa-rocket"></i> 🚀 EMPIEZAS SIN RIESGO</h2>
+                
+                <div class="requirements-grid">
+                    <div class="requirement-column">
+                        <h3 class="req-title">❌ NO NECESITAS</h3>
+                        <ul class="req-list no-need">
+                            <li><i class="fas fa-times"></i> Experiencia previa</li>
+                            <li><i class="fas fa-times"></i> Inventarios costosos</li>
+                            <li><i class="fas fa-times"></i> Oficinas físicas</li>
+                            <li><i class="fas fa-times"></i> Inversión inicial grande</li>
+                            <li><i class="fas fa-check" style="color: #25D366;"></i> ✅ (Opcional) Oficinas disponibles si las necesitas</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="requirement-column">
+                        <h3 class="req-title">✅ SOLO NECESITAS</h3>
+                        <ul class="req-list need">
+                            <li><i class="fas fa-mobile-alt"></i> 📱 Celular con internet</li>
+                            <li><i class="fas fa-wifi"></i> 🌐 Conexión a Internet</li>
+                            <li><i class="fas fa-fire"></i> 🔥 Compromiso y acción</li>
+                            <li><i class="fas fa-brain"></i> 💡 Mentalidad de crecimiento</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- BOTÓN 12 - Sección sin riesgo -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="whatsapp-btn-small" id="sinriesgo-whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> QUIERO COMENZAR SIN RIESGO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección: ¿Para quién es? -->
+    <section class="content-section">
+        <div class="container">
+            <div class="content-block">
+                <h2 class="content-title"><i class="fas fa-bullseye"></i> 🎯 ¿PARA QUIÉN ES ESTE SISTEMA?</h2>
+                
+                <div class="bonus-grid">
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-user-check" style="background: linear-gradient(135deg, #25D366 0%, #1da851 100%);"></i></div>
+                        <h3 class="bonus-title">Personas Decididas</h3>
+                        <p>Que quieren cambiar su situación económica</p>
+                    </div>
+                    
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-user-tie" style="background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);"></i></div>
+                        <h3 class="bonus-title">Emprendedores Reales</h3>
+                        <p>Que buscan un sistema probado y escalable</p>
+                    </div>
+                    
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-eye" style="background: linear-gradient(135deg, #ee5a24 0%, #ff6b6b 100%);"></i></div>
+                        <h3 class="bonus-title">Gente con Visión</h3>
+                        <p>Que piensa en grande y actúa en consecuencia</p>
+                    </div>
+                    
+                    <div class="bonus-card">
+                        <div class="bonus-icon"><i class="fas fa-crown" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);"></i></div>
+                        <h3 class="bonus-title">Líderes en Formación</h3>
+                        <p>Que quieren construir equipos y legados</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 40px; padding: 25px; background: #1b3a4b; border-radius: 15px; color: white;">
+                    <h3 style="font-size: 24px; margin-bottom: 10px; color: #ff6b6b;">⚠️ ADVERTENCIA IMPORTANTE</h3>
+                    <p style="font-size: 20px;">Este sistema <strong>NO es para curiosos</strong>.</p>
+                    <p style="font-size: 22px; font-weight: 700; margin-top: 15px; color: #00b4d8;">Es para <strong>EJECUTORES</strong>.</p>
+                </div>
+                
+                <!-- BOTÓN 13 - Sección para quién es -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="whatsapp-btn-small" id="paraquien-whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> SOY UN EJECUTOR, QUIERO ENTRAR
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Llamada a la Acción FINAL -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2 class="cta-title">⚠️ ÚLTIMA OPORTUNIDAD – CUPOS LIMITADOS</h2>
+                <p class="cta-text">
+                    Los cupos son estrictamente limitados. Cuando se cierre este lanzamiento:
+                </p>
+                <p class="cta-text">
+                    ❌ No se reabrirá con los mismos bonos<br>
+                    ❌ No tendrás acceso a los $2,200+ en regalos<br>
+                    ❌ Perderás la oportunidad de comenzar sin riesgo
+                </p>
+                
+                <div style="text-align: center; margin: 30px 0;">
+                    <h3 style="color: #ffcc00; font-size: 28px; margin-bottom: 15px;">🌐 CONOCE EL SISTEMA AHORA</h3>
+                    <p style="color: #caf0f8; font-size: 20px; margin-bottom: 20px;">
+                        <a href="https://sleepmsystem.vercel.app/" style="color: #00b4d8; text-decoration: underline;" target="_blank">
+                            👉 https://sleepmsystem.vercel.app/
+                        </a>
+                    </p>
+                </div>
+                
+                <h3 style="color: white; font-size: 32px; text-align: center; margin: 30px 0;">
+                    📲 ACTIVA TU ACCESO AHORA
+                </h3>
+                <p class="cta-text">
+                    👇 Asegura tu lugar por WhatsApp directo<br>
+                    💬 Habla conmigo personalmente<br>
+                    📈 Recibe toda la información detallada<br>
+                    🎯 Empieza hoy mismo con el sistema
+                </p>
+                
+                <!-- BOTÓN 14 - CTA Principal -->
+                <button class="whatsapp-btn" id="cta-whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> ¡QUIERO MI CUPO POR WHATSAPP!
+                </button>
+                
+                <div class="cta-note">
+                    <i class="fas fa-exclamation-triangle"></i> Cuando cierre este lanzamiento, no se reabre igual
+                </div>
+                
+                <!-- BOTÓN 15 - CTA Secundario -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="whatsapp-btn-small" id="cta2-whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> RESERVAR MI CUPO INMEDIATO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-disclaimer">
+                <i class="fas fa-exclamation-triangle"></i> 
+                <span>Esta página no es parte de Facebook, Instagram o cualquier otra red social.</span>
+            </div>
+            
+            <div class="disclaimer">
+                <h3>Declaración de Ingresos y Oportunidad</h3>
+                <p class="legal-text">
+                    Los resultados de ingresos mostrados ($2,800 - $30K mensuales) son ejemplos de lo que han logrado algunos de nuestros distribuidores más exitosos, 
+                    pero no son garantía de que tú obtendrás los mismos resultados. Tu éxito depende completamente de tu 
+                    <strong>esfuerzo, dedicación y disciplina</strong> en seguir nuestro sistema probado.
+                </p>
+                <p class="legal-text">
+                    Este sistema provee las herramientas, entrenamiento, productos y automatización, pero los resultados finales dependen de tu implementación 
+                    y compromiso. La oferta de bonos por $2,200+ es válida solo durante el período de lanzamiento y está sujeta a disponibilidad.
+                </p>
+                <p class="legal-text">
+                    <strong>🙌 MENSAJE FINAL:</strong> Tú decides: Seguir igual… o cambiar tu historia. Nosotros ponemos el sistema. Tú pones la acción. 🚀 Empieza hoy.
+                </p>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Sleepmsystem. Todos los derechos reservados.</p>
+                <p>Sistema Inteligente de Ingresos | Productos Premium | Automatización con IA</p>
+                <p style="margin-top: 10px; font-size: 12px; opacity: 0.7;">
+                    WhatsApp: +1 323 285 0508 | Email: info@sleepmsystem.com
+                </p>
+                
+                <!-- BOTÓN 16 - Footer -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="whatsapp-btn-small" id="footer-whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> ÚLTIMA OPORTUNIDAD - WHATSAPP
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // CONTADOR FUNCIONANDO - 15 días exactos
+        function iniciarContador() {
+            // Establecer fecha de finalización: 15 días desde ahora
+            const fechaFinal = new Date();
+            fechaFinal.setDate(fechaFinal.getDate() + 15);
+            fechaFinal.setHours(23, 59, 59, 999); // Establecer al final del día
+            
+            function actualizarContador() {
+                const ahora = new Date().getTime();
+                const tiempoRestante = fechaFinal - ahora;
+                
+                // Si el contador ha terminado
+                if (tiempoRestante < 0) {
+                    document.getElementById("days").textContent = "00";
+                    document.getElementById("hours").textContent = "00";
+                    document.getElementById("minutes").textContent = "00";
+                    document.getElementById("seconds").textContent = "00";
+                    clearInterval(intervaloContador);
+                    return;
+                }
+                
+                // Calcular días, horas, minutos, segundos
+                const dias = Math.floor(tiempoRestante / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((tiempoRestante % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutos = Math.floor((tiempoRestante % (1000 * 60 * 60)) / (1000 * 60));
+                const segundos = Math.floor((tiempoRestante % (1000 * 60)) / 1000);
+                
+                // Mostrar los valores
+                document.getElementById("days").textContent = dias < 10 ? "0" + dias : dias;
+                document.getElementById("hours").textContent = horas < 10 ? "0" + horas : horas;
+                document.getElementById("minutes").textContent = minutos < 10 ? "0" + minutos : minutos;
+                document.getElementById("seconds").textContent = segundos < 10 ? "0" + segundos : segundos;
+            }
+            
+            // Actualizar inmediatamente y luego cada segundo
+            actualizarContador();
+            const intervaloContador = setInterval(actualizarContador, 1000);
+        }
+        
+        // CONTROL DE VIDEO - POPUP AL FINALIZAR
+        let player;
+        let videoEnded = false;
+        
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('video-player', {
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange
+                }
+            });
+        }
+        
+        function onPlayerReady(event) {
+            console.log('Video listo para reproducirse');
+        }
+        
+        function onPlayerStateChange(event) {
+            // Cuando el video termina (estado = 0)
+            if (event.data === YT.PlayerState.ENDED && !videoEnded) {
+                videoEnded = true;
+                mostrarPopup();
+            }
+            
+            // Resetear el flag si el video se reinicia
+            if (event.data === YT.PlayerState.PLAYING) {
+                videoEnded = false;
+            }
+        }
+        
+        function mostrarPopup() {
+            const modal = document.getElementById('video-end-modal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevenir scroll
+            console.log('Popup mostrado - Video terminado');
+        }
+        
+        function cerrarPopup() {
+            const modal = document.getElementById('video-end-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restaurar scroll
+        }
+        
+        // FUNCIÓN PRINCIPAL PARA WHATSAPP - USA EL MISMO MENSAJE DEL ORIGINAL
+        function abrirWhatsAppConMensaje() {
+            const nombreUsuario = prompt("🚀 ¡GRAN LANZAMIENTO! Por favor, ingresa tu nombre completo para agendar tu cupo exclusivo:");
+            
+            if (nombreUsuario && nombreUsuario.trim() !== "") {
+                const nombreLimpio = nombreUsuario.trim();
+                // USAR EXACTAMENTE EL MISMO MENSAJE DEL CONTENIDO ORIGINAL
+                const mensajeWhatsApp = `QUIERO MI CUPO`;
+                const mensajeCodificado = encodeURIComponent(mensajeWhatsApp);
+                const urlWhatsApp = `https://wa.me/13232850508?text=${mensajeCodificado}`;
+                
+                // Abrir WhatsApp en nueva pestaña
+                window.open(urlWhatsApp, '_blank');
+                console.log('WhatsApp abierto con mensaje: QUIERO MI CUPO');
+                
+                // Mostrar confirmación
+                setTimeout(() => {
+                    alert("✅ ¡Perfecto! Un agente se contactará contigo en los próximos minutos por WhatsApp. ¡Felicidades por dar este paso!");
+                }, 1000);
+            } else if (nombreUsuario !== null) {
+                alert("Por favor ingresa tu nombre completo para reservar tu cupo exclusivo.");
+            }
+        }
+        
+        // FUNCIÓN ALTERNATIVA CON TEXTO PERSONALIZADO
+        function abrirWhatsAppConTexto(textoBoton) {
+            const nombreUsuario = prompt(`🚀 Para "${textoBoton}", por favor ingresa tu nombre completo:`);
+            
+            if (nombreUsuario && nombreUsuario.trim() !== "") {
+                const nombreLimpio = nombreUsuario.trim();
+                // USAR EXACTAMENTE EL MISMO MENSAJE DEL CONTENIDO ORIGINAL
+                const mensajeWhatsApp = `QUIERO MI CUPO`;
+                const mensajeCodificado = encodeURIComponent(mensajeWhatsApp);
+                const urlWhatsApp = `https://wa.me/13232850508?text=${mensajeCodificado}`;
+                
+                // Abrir WhatsApp en nueva pestaña
+                window.open(urlWhatsApp, '_blank');
+                console.log(`WhatsApp abierto para: ${textoBoton} - Mensaje: QUIERO MI CUPO`);
+                
+                // Mostrar confirmación
+                setTimeout(() => {
+                    alert(`✅ ¡Listo! Has solicitado: "${textoBoton}". Un agente te contactará por WhatsApp.`);
+                }, 1000);
+            } else if (nombreUsuario !== null) {
+                alert("Por favor ingresa tu nombre completo para continuar.");
+            }
+        }
+        
+        // CONFIGURAR TODOS LOS BOTONES
+        function configurarBotones() {
+            // Lista de todos los botones con sus IDs
+            const botones = [
+                { id: 'header-whatsapp-btn', texto: 'QUIERO MI CUPO POR WHATSAPP' },
+                { id: 'countdown-whatsapp-btn', texto: 'ASEGURAR MI CUPO AHORA' },
+                { id: 'video-whatsapp-btn', texto: 'QUIERO MI CUPO POR WHATSAPP' },
+                { id: 'modal-whatsapp-btn', texto: 'QUIERO MI CUPO POR WHATSAPP' },
+                { id: 'diferencia-whatsapp-btn', texto: 'QUIERO EL SISTEMA COMPLETO' },
+                { id: 'problemas-whatsapp-btn', texto: 'SOLUCIONAR MIS PROBLEMAS' },
+                { id: 'solucion-whatsapp-btn', texto: 'QUIERO ESTA SOLUCIÓN' },
+                { id: 'ingresos-whatsapp-btn', texto: 'QUIERO GENERAR ESTOS INGRESOS' },
+                { id: 'plan90-whatsapp-btn', texto: 'QUIERO EL PLAN DE 90 DÍAS' },
+                { id: 'bonos-whatsapp-btn', texto: 'QUIERO MIS BONOS GRATIS' },
+                { id: 'acompanamiento-whatsapp-btn', texto: 'QUIERO ESTE ACOMPAÑAMIENTO' },
+                { id: 'sinriesgo-whatsapp-btn', texto: 'QUIERO COMENZAR SIN RIESGO' },
+                { id: 'paraquien-whatsapp-btn', texto: 'SOY UN EJECUTOR, QUIERO ENTRAR' },
+                { id: 'cta-whatsapp-btn', texto: '¡QUIERO MI CUPO POR WHATSAPP!' },
+                { id: 'cta2-whatsapp-btn', texto: 'RESERVAR MI CUPO INMEDIATO' },
+                { id: 'footer-whatsapp-btn', texto: 'ÚLTIMA OPORTUNIDAD - WHATSAPP' }
+            ];
+            
+            // Configurar cada botón
+            botones.forEach(boton => {
+                const elemento = document.getElementById(boton.id);
+                if (elemento) {
+                    elemento.addEventListener('click', function() {
+                        if (boton.id === 'modal-whatsapp-btn') {
+                            cerrarPopup();
+                        }
+                        abrirWhatsAppConTexto(boton.texto);
+                    });
+                }
+            });
+        }
+        
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Iniciar contador
+            iniciarContador();
+            
+            // Cargar API de YouTube
+            const tag = document.createElement('script');
+            tag.src = "https://www.youtube.com/iframe_api";
+            const firstScriptTag = document.getElementsByTagName('script')[0];
+            firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+            
+            // Cerrar modal con botón X
+            document.getElementById('modal-close').addEventListener('click', cerrarPopup);
+            
+            // Cerrar modal haciendo clic fuera
+            document.getElementById('video-end-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    cerrarPopup();
+                }
+            });
+            
+            // Configurar TODOS los botones
+            configurarBotones();
+            
+            // Efecto de aparición gradual para las secciones
+            const sections = document.querySelectorAll('.content-block, .income-calc, .bonus-card');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, 300 + (index * 100));
+            });
+            
+            console.log('✅ Página Sleepsystem cargada correctamente');
+            console.log('✅ Contador de 15 días activado');
+            console.log('✅ TODOS los botones configurados (16 botones en total)');
+            console.log('✅ Todos los botones usan el mismo mensaje: "QUIERO MI CUPO"');
+        });
+        
+        // Tecla Escape para cerrar modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                cerrarPopup();
+            }
+        });
+        
+        // Mostrar alerta de urgencia al intentar salir
+        window.addEventListener('beforeunload', function(e) {
+            // Solo mostrar si el usuario ha estado en la página más de 10 segundos
+            if (performance.now() > 10000) {
+                e.preventDefault();
+                e.returnValue = '⚠️ ¡Espera! ¿Estás seguro de que quieres salir? Los cupos exclusivos se están agotando rápidamente.';
+            }
+        });
+    </script>
+</body>
+</html>
